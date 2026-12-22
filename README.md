@@ -6,7 +6,7 @@ A list of **extensions, plugins and tools for [Rex](https://www.superlogical.com
 
 ## Install a Rex extension
 
-1. Install the store: `git clone https://github.com/imkarthikk/rex-extensions ~/.config/rex/extensions/imkarthikk-rex-extensions && node ~/.config/rex/extensions/imkarthikk-rex-extensions/store/store.js --setup`
+1. Install the store: `npx github:imkarthikk/rex-extensions` (needs Node 20+ and git).
 2. Press `cmd+shift+e` in Rex. The store lists every extension below, with its shortcut.
 3. Move to one and press Enter.
 
