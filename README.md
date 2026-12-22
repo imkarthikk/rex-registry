@@ -2,6 +2,8 @@
 
 A list of **extensions, plugins and tools for [Rex](https://www.superlogical.com/rex)**, the terminal multiplexer by Superlogical. Browse them here, or inside Rex with the [extension store](https://github.com/imkarthikk/rex-extensions/tree/main/store).
 
+![Rex extension store: a two-pane list of Rex extensions with shortcuts](og.png)
+
 ## Install a Rex extension
 
 1. Install the store: `git clone https://github.com/imkarthikk/rex-extensions ~/.config/rex/extensions/imkarthikk-rex-extensions && node ~/.config/rex/extensions/imkarthikk-rex-extensions/store/store.js --setup`
