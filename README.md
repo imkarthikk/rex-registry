@@ -25,26 +25,31 @@ A list of **extensions, plugins and tools for [Rex](https://www.superlogical.com
 | [Resource monitor](https://github.com/crizant/rex-resources) | Keyboard-driven TUI resource monitor plugin. Needs a prebuilt binary or cargo. |  | crizant |
 | [Tab alternate](https://github.com/jspiro/rex-plugins) | Jump back to the previously used tab. Lua module, set up by hand. | `ctrl+tab` | jspiro |
 | [rexworks](https://github.com/good-banana/rexworks) | A set of Rex utilities: md-viewer, nubs and sideclick. |  | good-banana |
+| [Session tree](https://github.com/za-arthur/rex-session-tree) | Claude Code conversations of the current repo as a tree, with forks, in a floating dashboard. | `cmd+shift+j` | za-arthur |
+| [Unread tabs](https://github.com/kksat/rex-extensions) | Lists tabs whose programs need attention (blocked, error, done) and jumps to the one you pick. | `alt+cmd+j` | kksat |
+| [Repositories and Add to Chat](https://github.com/madeleineostoja/rex-extensions) | One session per Git repo and one tab per worktree, plus quoting agent output into your next message. |  | madeleineostoja |
 <!-- /list -->
 
 ## Add your Rex extension
 
-Open a PR that adds one object to `registry.json`:
+Press `s` in the store to open the submission form, or open a PR that adds one object to `registry.json`:
 
 | Field | Meaning |
 | --- | --- |
 | `name`, `title`, `description`, `author`, `tags` | Shown in the store. Keep the description to one sentence. |
 | `repo` | `owner/repo` on GitHub. |
+| `sha` | The full 40-character commit the store checks out. The store refuses to install an entry without it. A new `sha` shows as an update. |
 | `dir` | Folder in the repo to run commands in. Optional. |
-| `install`, `remove` | Command arrays, run in `dir`, such as `["node","install.js"]`. |
+| `install`, `remove` | Command arrays, run in `dir`, such as `["node","install.js"]`. The first item is `node` or `sh`, the second a file in the repo. |
+| `reinstall` | `true` to run `install` again after an update. |
 | `lua` | Instead of `install`: a Lua file the store loads with `dofile` from `init.lua`. Add `action` and `key` for a keybinding. |
 | `shortcut`, `howto` | The key and a one-line tip, shown under the description. |
-| `detect` | Text that shows in `init.lua` once installed. Defaults to `lua`. |
+| `detect` | Text that shows in `init.lua`, outside comments, once installed. Defaults to `lua`. |
 | `manual` | `true` when the extension needs hand setup. The store shows the repo and opens it with `o`. |
 
-Run `node check.js` before you open the PR. It validates the file and refreshes the table above.
+Run `node check.js` before you open the PR. It validates the file and refreshes the table above. CI also runs `node check.js --online`, which checks that each repo and `sha` exists.
 
-The store runs `install` code from the listed repo on the user's machine, after a confirm prompt. List only code you have read.
+The store runs `install` code from the listed repo, at the pinned `sha`, on the user's machine, after a confirm prompt. List only code you have read.
 
 ## FAQ
 
