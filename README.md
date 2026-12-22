@@ -13,6 +13,7 @@ Open a PR that adds one object to `registry.json`:
 | `dir` | Folder in the repo to run commands in. Optional. |
 | `install`, `remove` | Command arrays, run in `dir`, such as `["node","install.js"]`. |
 | `lua` | Instead of `install`: a Lua file the store loads with `dofile` from `init.lua`. Add `action` and `key` for a keybinding. |
+| `shortcut`, `howto` | The key and a one-line tip, shown under the description. |
 | `detect` | Text that shows in `init.lua` once installed. Defaults to `lua`. |
 | `manual` | `true` when the extension needs hand setup. The store shows the repo and opens it with `o`. |
 
